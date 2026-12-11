@@ -90,6 +90,7 @@ class NotificationTemplateService extends Component
      */
     public function getAllForKey(string $key): array
     {
+        /** @var list<NotificationTemplateRecord> $records */
         $records = NotificationTemplateRecord::find()
             ->where(['notificationKey' => $key])
             ->all();

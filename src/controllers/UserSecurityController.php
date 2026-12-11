@@ -239,7 +239,7 @@ class UserSecurityController extends Controller
             && $plugin->getSecurity()->canManageUserCredentials($user, $currentUser)
             && !$user->passwordResetRequired;
 
-        /** @var Response&CpScreenResponseBehavior $response */
+        /** @var Response|CpScreenResponseBehavior $response */
         $response = $this->asEditUserScreen($user, 'password-security');
 
         $response->contentTemplate('password-policy/_users/password-security', [
