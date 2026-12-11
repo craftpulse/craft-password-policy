@@ -41,6 +41,7 @@
     "require-dev":{
         "craftcms/ecs": "dev-main",
         "craftcms/phpstan": "dev-main",
+        "phpstan/phpstan": "^2.1",
         "craftpulse/craft-auth-kit": "^1.2.0@dev",
         "yiisoft/yii2-redis": "^2.0",
         "vlucas/phpdotenv": "^5.4.0",
