@@ -1,5 +1,9 @@
 # Release Notes for Password Policy
 
+## 5.1.4 - 2026-12-11
+### Added
+- Added support for `nesbot/carbon` 3, so the plugin can be installed alongside Craft 5.12.6 or later with Carbon 3.
+
 ## 5.1.3 - 2026-08-04
 ### Fixed
 - Corrected support and developer links in `composer.json` and source docblocks to the proper `craft-pulse.com` domain.
