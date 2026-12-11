@@ -32,7 +32,7 @@
         "craftcms/cms": "^5.9.15",
         "craftpulse/craft-audit-kit": "^1.1.2",
         "geoip2/geoip2": "^3.0",
-        "nesbot/carbon": "^2.0.0",
+        "nesbot/carbon": "^2.0.0 || ^3.0.0",
         "nystudio107/craft-plugin-vite": "^5.0.0"
     },
     "suggest": {
@@ -41,6 +41,7 @@
     "require-dev":{
         "craftcms/ecs": "dev-main",
         "craftcms/phpstan": "dev-main",
+        "phpstan/phpstan": "^2.1",
         "craftpulse/craft-auth-kit": "^1.2.0@dev",
         "yiisoft/yii2-redis": "^2.0",
         "vlucas/phpdotenv": "^5.4.0",

@@ -241,7 +241,16 @@ it('keeps a pre-existing grant on the kebab name', function() {
 it('rewrites a group project-config permission list, leaving its other handles alone', function() {
     $projectConfig = Craft::$app->getProjectConfig();
     $path = sprintf('users.groups.%s.permissions', StringHelper::UUID());
-    $projectConfig->set($path, ['accesscp', 'pp:settings']);
+    // Seed with events muted: a bare permissions path would fire the group
+    // change handler, which needs a full group config (name and handle).
+    $muteEvents = $projectConfig->muteEvents;
+    $projectConfig->muteEvents = true;
+
+    try {
+        $projectConfig->set($path, ['accesscp', 'pp:settings']);
+    } finally {
+        $projectConfig->muteEvents = $muteEvents;
+    }
 
     try {
         ppKebabMigration()->safeUp();
@@ -251,7 +260,9 @@ it('rewrites a group project-config permission list, leaving its other handles a
             ->toContain('accesscp');
         expect($projectConfig->get($path))->not->toContain('pp:settings');
     } finally {
+        $projectConfig->muteEvents = true;
         $projectConfig->remove($path);
+        $projectConfig->muteEvents = $muteEvents;
     }
 });
 

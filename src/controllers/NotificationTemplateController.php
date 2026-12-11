@@ -112,7 +112,7 @@ class NotificationTemplateController extends Controller
             $rows[] = [
                 'key' => $key,
                 'name' => $this->_displayNameForKey($key),
-                'subject' => $primary?->subject ?? '',
+                'subject' => $primary->subject ?? '',
                 'overrides' => $overrides,
                 'totalOtherSites' => max(0, $totalSites - 1),
             ];

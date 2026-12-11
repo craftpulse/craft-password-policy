@@ -766,7 +766,7 @@ class AuditController extends Controller
         $job->daysFilter = $this->days;
         $job->format = $format;
         $job->filesystemHandle = PasswordPolicy::$plugin->getSettings()->auditExportFilesystem;
-        $job->requestedById = $admin?->id ?? 0;
+        $job->requestedById = $admin->id ?? 0;
         $job->token = $token;
 
         \craft\helpers\Queue::push($job);

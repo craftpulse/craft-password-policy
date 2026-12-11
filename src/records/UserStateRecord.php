@@ -61,7 +61,7 @@ class UserStateRecord extends ActiveRecord
     /**
      * @inheritdoc
      *
-     * @return array<int, array<int, mixed>>
+     * @return array<int, array<int|string, mixed>>
      *
      * @author CraftPulse
      * @since 5.2.0
