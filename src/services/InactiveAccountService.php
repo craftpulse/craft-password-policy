@@ -183,7 +183,7 @@ class InactiveAccountService extends Component
             if (!empty($row['lastActivity'])) {
                 try {
                     $lastActivity = new \DateTime((string)$row['lastActivity'], new \DateTimeZone('UTC'));
-                    $daysInactive = (int)$now->diffInDays(Carbon::instance($lastActivity));
+                    $daysInactive = (int)Carbon::instance($lastActivity)->diffInDays($now);
                 } catch (Throwable) {
                     $lastActivity = null;
                 }
