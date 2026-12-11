@@ -1,11 +1,6 @@
 parameters:
 	ignoreErrors:
 		-
-			message: "#^Else branch is unreachable because ternary operator condition is always true\\.$#"
-			count: 1
-			path: src/models/NotificationTemplateModel.php
-
-		-
 			message: "#^Method craftpulse\\\\passwordpolicy\\\\services\\\\NotificationService\\:\\:composeFromTemplate\\(\\) should return craft\\\\mail\\\\Message but returns yii\\\\mail\\\\MessageInterface\\.$#"
 			count: 1
 			path: src/services/NotificationService.php

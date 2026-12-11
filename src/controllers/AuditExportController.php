@@ -287,7 +287,7 @@ class AuditExportController extends Controller
         $job->daysFilter = $days;
         $job->format = $format;
         $job->filesystemHandle = PasswordPolicy::$plugin->getSettings()->auditExportFilesystem;
-        $job->requestedById = $admin?->id ?? 0;
+        $job->requestedById = $admin->id ?? 0;
         $job->token = $token;
 
         Queue::push($job);
